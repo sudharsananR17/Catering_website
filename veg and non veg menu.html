@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Breakfast Catering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* styles.css content goes here */
+        body {
+            font-family: 'Montserrat', sans-serif; /* Modern, clean font */
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8; /* Lighter background for a fresh feel */
+            color: #333; /* Softer text color */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px; /* Constrain content width */
+            margin: 0 auto; /* Center the container */
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, #FF6F61 0%, #FFB6C1 100%); /* Warm, inviting gradient */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif; /* Elegant heading font */
+            font-size: 3em; /* Larger, more impactful heading */
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            margin-top: 0;
+            opacity: 0.9;
+        }
+
+        /* Navigation Styling */
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            display: flex; /* Use flexbox for horizontal alignment */
+            justify-content: center; /* Center navigation items */
+            margin-top: 20px;
+        }
+
+        nav ul li {
+            margin: 0 20px; /* More spacing between nav items */
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600; /* Slightly bolder */
+            font-size: 1.1em;
+            padding: 8px 15px; /* Add padding for clickable area */
+            border-radius: 5px; /* Rounded corners for buttons */
+            transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2); /* Light hover effect */
+            transform: translateY(-2px); /* Slight lift on hover */
+        }
+
+        nav ul li a.active {
+            background-color: #E63946; /* Distinct active background color */
+            font-weight: 700; /* Bolder active text */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Shadow for active tab */
+        }
+
+        /* Main Content - Menu Styling */
+        main {
+            padding: 40px 0; /* More vertical padding */
+        }
+
+        .menu-type {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px; /* More rounded corners */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Stronger shadow for menu blocks */
+            margin-bottom: 30px; /* Space between menu types (if shown simultaneously) */
+            animation: fadeIn 0.8s ease-out; /* Fade-in animation */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-type h2 {
+            color: #FF6F61; /* Matches header accent color */
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid #FFDAB9; /* Subtle separator */
+            padding-bottom: 10px;
+        }
+
+        .menu-description {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.05em;
+        }
+
+        .menu-type ul {
+            list-style: none; /* Remove default bullet points */
+            padding: 0;
+            display: grid; /* Use grid for a two-column layout on larger screens */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns */
+            gap: 15px 30px; /* Spacing between grid items */
+        }
+        .menu-type li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee; /* Dotted separator for items */
+            display: flex;
+            flex-direction: column; /* Stack item name and description */
+        }
+
+        .menu-type li:last-child {
+            border-bottom: none; /* No border on the last item */
+        }
+
+        .item-name {
+            font-weight: 700; /* Bold item names */
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .item-desc {
+            font-size: 0.9em;
+            color: #777;
+            margin-top: 3px; /* Space between name and description */
+        }
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #333; /* Darker footer */
+            color: white;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1); /* Shadow above footer */
+        }
+
+        .footer-cta p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .contact-link {
+            color: #FFDAB9; /* Light accent for link */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: #FF6F61; /* Brighter on hover */
+            text-decoration: underline;
+        }
+
+        /* Basic responsiveness for smaller screens */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            nav ul {
+                flex-direction: column; /* Stack nav items vertically */
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .menu-type ul {
+                grid-template-columns: 1fr; /* Single column on small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Breakfast Lists</h1>
+            <p class="tagline">Start your day deliciously!</p>
+            <nav>
+                <ul>
+                    <li><a href="#type-1" class="active">Classic Delights</a></li>
+                    <li><a href="#type-2">Expanded Feast</a></li>
+                    <li><a href="#type-3">Grand Buffet</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="menu">
+        <div class="container">
+            <div class="menu-type" id="type-1">
+                <h2>Classic Delights</h2>
+                <p class="menu-description">A perfect assortment of traditional South Indian breakfast staples to kickstart your event.</p>
+                <ul>
+                    <li><span class="item-name">Kesari or Alva</span> <span class="item-desc">— A sweet semolina or fruit-based dessert.</span></li>
+                    <li><span class="item-name">Idly</span> <span class="item-desc">— Soft, fluffy steamed rice cakes.</span></li>
+                    <li><span class="item-name">Pongal</span> <span class="item-desc">— Savory rice and lentil porridge.</span></li>
+                    <li><span class="item-name">Medhu Vada</span> <span class="item-desc">— Crispy, savory lentil doughnuts.</span></li>
+                    <li><span class="item-name">Sambar</span> <span class="item-desc">— Tangy lentil-vegetable stew.</span></li>
+                    <li><span class="item-name">Coconut Chutney</span> <span class="item-desc">— Fresh, creamy coconut dip.</span></li>
+                    <li><span class="item-name">Kaara Chutney</span> <span class="item-desc">— Spicy red chili and onion chutney.</span></li>
+                    <li><span class="item-name">Filter Coffee</span> <span class="item-desc">— Authentic South Indian brewed coffee.</span></li>
+                </ul>
+            </div>
+
+            <div class="menu-type" id="type-2" style="display: none;">
+                <h2>Expanded Feast</h2>
+                <p class="menu-description">Our classic offerings with an additional choice, perfect for a more varied selection.</p>
+                <ul>
+                    <li><span class="item-name">Kesari or Alva</span> <span class="item-desc">— A sweet semolina or fruit-based dessert.</span></li>
+                    <li><span class="item-name">Idly</span> <span class="item-desc">— Soft, fluffy steamed rice cakes.</span></li>
+                    <li><span class="item-name">Pongal</span> <span class="item-desc">— Savory rice and lentil porridge.</span></li>
+                    <li><span class="item-name">Medhu Vada</span> <span class="item-desc">— Crispy, savory lentil doughnuts.</span></li>
+                    <li><span class="item-name">Uthappam or Kichadi</span> <span class="item-desc">— Thick savory pancake or spiced rice dish.</span></li>
+                    <li><span class="item-name">Sambar</span> <span class="item-desc">— Tangy lentil-vegetable stew.</span></li>
+                    <li><span class="item-name">Coconut Chutney</span> <span class="item-desc">— Fresh, creamy coconut dip.</span></li>
+                    <li><span class="item-name">Kaara Chutney</span> <span class="item-desc">— Spicy red chili and onion chutney.</span></li>
+                    <li><span class="item-name">Filter Coffee</span> <span class="item-desc">— Authentic South Indian brewed coffee.</span></li>
+                </ul>
+            </div>
+
+            <div class="menu-type" id="type-3" style="display: none;">
+                <h2>Grand Buffet</h2>
+                <p class="menu-description">The ultimate breakfast experience, featuring a wide range of popular South Indian delicacies.</p>
+                <ul>
+                    <li><span class="item-name">Kesari or Alva</span> <span class="item-desc">— A sweet semolina or fruit-based dessert.</span></li>
+                    <li><span class="item-name">Idly</span> <span class="item-desc">— Soft, fluffy steamed rice cakes.</span></li>
+                    <li><span class="item-name">Pongal</span> <span class="item-desc">— Savory rice and lentil porridge.</span></li>
+                    <li><span class="item-name">Medhu Vada</span> <span class="item-desc">— Crispy, savory lentil doughnuts.</span></li>
+                    <li><span class="item-name">Uthappam or Kichadi</span> <span class="item-desc">— Thick savory pancake or spiced rice dish.</span></li>
+                    <li><span class="item-name">Mini Masal Dosa</span> <span class="item-desc">— Small, crispy crepes filled with spiced potato.</span></li>
+                    <li><span class="item-name">Sambar</span> <span class="item-desc">— Tangy lentil-vegetable stew.</span></li>
+                    <li><span class="item-name">Poori Masala</span> <span class="item-desc">— Fluffy fried bread served with spiced potato curry.</span></li>
+                    <li><span class="item-name">Coconut Chutney</span> <span class="item-desc">— Fresh, creamy coconut dip.</span></li>
+                    <li><span class="item-name">Kaara Chutney</span> <span class="item-desc">— Spicy red chili and onion chutney.</span></li>
+                    <li><span class="item-name">Filter Coffee</span> <span class="item-desc">— Authentic South Indian brewed coffee.</span></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-cta">
+        <div class="container">
+            <p>&copy; 2024 Gourmet Breakfast Catering Services. All rights reserved.</p>
+            <p>Ready to plan your perfect breakfast event? <a href="#" class="contact-link">Contact us today!</a></p>
+        </div>
+    </footer>
+
+    <script>
+        /* script.js content goes here */
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const menuSections = document.querySelectorAll('.menu-type');
+
+            // Function to show a specific menu type and update active link
+            function showMenuType(targetId) {
+                // Hide all menu sections
+                menuSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+
+                // Show the targeted menu section
+                const activeSection = document.getElementById(targetId);
+                if (activeSection) {
+                    activeSection.style.display = 'block';
+                }
+
+                // Remove active class from all nav links
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                // Add active class to the clicked nav link
+                const activeLink = document.querySelector(`nav ul li a[href="#${targetId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+            }
+
+            // Add click event listeners to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault(); // Prevent default anchor link behavior
+                    const targetId = event.target.getAttribute('href').substring(1); // Get the ID without '#'
+                    showMenuType(targetId);
+                });
+            });
+
+            // Initialize: Show the first menu type and set its link as active on page load
+            // This is already handled by CSS, but good to reinforce for JS functionality
+            const initialActiveLink = document.querySelector('nav ul li a.active');
+            if (initialActiveLink) {
+                const initialTargetId = initialActiveLink.getAttribute('href').substring(1);
+                showMenuType(initialTargetId);
+            } else if (navLinks.length > 0) {
+                // If no active class is set initially, default to the first link
+                const firstTargetId = navLinks[0].getAttribute('href').substring(1);
+                showMenuType(firstTargetId);
+            }
+        });
+    </script>
+</body>
+</html>

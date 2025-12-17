@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - [Your Restaurant Name]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Reset & Body */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box; /* Ensures padding and border are included in the element's total width and height */
+        }
+
+        body {
+            width: 100%; /* Changed from 99% for full responsiveness */
+            min-height: 100vh; /* Use min-height for full viewport height */
+            background-image: url('Background2.png'); /* Ensure this path is correct */
+            background-size: cover;
+            background-position: center; /* Center the background image */
+            background-attachment: fixed; /* Makes background fixed when scrolling */
+            font-family: Arial, sans-serif;
+            color: #333; /* Default text color for general content */
+        }
+
+        /* Top Navigation Bar */
+        .top {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0px 40px;
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black for a sleek look */
+            position: sticky; /* Makes the nav bar stick to the top */
+            top: 0;
+            z-index: 1000; /* Ensures it stays on top of other content */
+        }
+
+        .logo {
+            font-size: 30px;
+            color: orange;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex; /* Use flexbox for navigation links */
+            gap: 25px; /* Spacing between nav links */
+            position: relative; /* Keep relative for original left adjustment if needed, but flex handles spacing better */
+            left: -100px; /* Adjusted to better fit the layout with gap */
+        }
+
+        .nav a {
+            padding: 5px 0px; /* Adjusted padding */
+            color: orange;
+            font-size: 18px; /* Slightly smaller for better fit */
+            text-decoration: none;
+            transition: color 0.3s ease, text-decoration 0.3s ease; /* Smooth transition for hover effects */
+        }
+
+        .nav a:hover {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 5px; /* Adds space between text and underline */
+        }
+
+        .login {
+            background-color: #e67e22; /* A warmer orange for the login button */
+            border: none;
+            color: white;
+            padding: 8px 25px; /* Increased padding for better click area */
+            text-align: center;
+            font-size: 16px;
+            border-radius: 25px; /* More rounded corners */
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login:hover {
+            background-color: #d35400; /* Darker orange on hover */
+        }
+
+        .search {
+            font-size: 25px;
+            color: white; /* Changed search icons to white */
+        }
+
+        .search i {
+            padding: 5px 15px; /* Adjusted padding */
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .search i:hover {
+            color: orange;
+        }
+
+        /* Social Media */
+        .SocialMedia {
+            position: fixed; /* Changed to fixed to keep it visible while scrolling */
+            right: 0;
+            top: 50%; /* Center vertically */
+            transform: translateY(-50%); /* Adjust for perfect vertical centering */
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-direction: column;
+            width: 50px; /* Slightly wider */
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+            font-size: 28px; /* Slightly larger icons */
+            border-top-left-radius: 10px; /* Rounded top-left corner */
+            border-bottom-left-radius: 10px; /* Rounded bottom-left corner */
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+            z-index: 999; /* Below nav bar but above content */
+        }
+
+        .SocialMedia i {
+            color: #333; /* Default icon color */
+            transition: color 0.3s ease;
+        }
+
+        .SocialMedia i:hover {
+            color: orange; /* Orange on hover */
+        }
+
+        /* About Us Section (New Styles) */
+        .about-section {
+            max-width: 1000px; /* Max width for content readability */
+            margin: 50px auto; /* Center the section with top/bottom margin */
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white background */
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Soft shadow */
+            line-height: 1.8; /* Better readability */
+            color: #444; /* Slightly darker text for contrast */
+        }
+
+        .about-content h1 {
+            font-size: 48px;
+            color: #e67e22; /* Orange heading */
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .about-content .tagline {
+            font-size: 24px;
+            font-style: italic;
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .about-image-main {
+            width: 100%;
+            height: 400px; /* Increased height for impact */
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px; /* Slightly rounded corners for the image */
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-content p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            text-align: justify; /* Justify text for a clean block look */
+        }
+
+        .about-content h2 {
+            font-size: 32px;
+            color: #e67e22;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .team-section {
+            margin-top: 50px;
+        }
+
+        .team-members {
+            display: flex;
+            flex-wrap: wrap; /* Allows members to wrap to the next line on smaller screens */
+            justify-content: center; /* Center team members */
+            gap: 30px; /* Space between team member cards */
+        }
+
+        .team-member {
+            text-align: center;
+            flex-basis: 280px; /* Base width for each team member card */
+            background-color: #fdfdfd;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px); /* Subtle lift on hover */
+        }
+
+        .team-member img {
+            width: 150px; /* Larger image for team members */
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid orange; /* Orange border around profile pics */
+            margin-bottom: 15px;
+        }
+
+        .team-member h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+            text-align: center; /* Center text within team member cards */
+        }
+
+        .cta-button {
+            display: block; /* Make it a block element to center it */
+            width: 250px; /* Set a fixed width */
+            margin: 40px auto 20px auto; /* Center horizontally with top/bottom margin */
+            padding: 15px 30px;
+            background-color: #e67e22;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 30px; /* Fully rounded button */
+            font-size: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #d35400;
+            transform: translateY(-2px); /* Slight lift on hover */
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 20px; /* More padding */
+            text-align: center;
+            margin-top: 50px; /* Space above footer */
+        }
+    </style>
+</head>
+<body>
+    <div class="top">
+        <div class="logo">OUR STORY</div>
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="menu page.html">Menu</a>
+            <a href="about us.html">About</a>
+            <a href="#">Location</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html"><button class="login">Login</button></a>
+        </div>
+        <div class="search">
+            <i class="fa-solid fa-search"></i>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </div>
+
+    <div class="SocialMedia">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <div class="about-section">
+        <div class="about-content">
+            <h1>Welcome to Ravi,s Catering</h1>
+            <p class="tagline">Where every dish tells a story.</p>
+
+            <div class="about-image-main" style="background-image: url('catering\ imgs.jpg');"></div>
+
+            <p>At Ravi,s Caterer, we believe that food is more than just sustenance – it's an experience, a memory, a celebration. Founded in [Year], our journey began with a simple passion: to bring authentic, flavorful, and unforgettable culinary delights to your table.</p>
+
+            <h2>Our Philosophy</h2>
+            <p>We are committed to using the freshest, locally sourced ingredients whenever possible. Our chefs meticulously craft each dish, blending traditional recipes with innovative techniques to create a menu that tantalizes your taste buds and leaves you wanting more.</p>
+
+            <div class="team-section">
+                <h2>Meet Our Culinary Team</h2>
+                <div class="team-members">
+                    <div class="team-member">
+                        <img src="chef1.jpg" alt="Head Chef [Name]">
+                        <h3>Chef Ravi</h3>
+                        <p>Head Chef & Founder</p>
+                        <p>With 30 years of experience, Chef Ravi brings a unique blend of passion and expertise to our kitchen.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="chef2.jpg" alt="Sous Chef [Name]">
+                        <h3>Chef Sudharsanan</h3>
+                        <p>Sous Chef</p>
+                        <p>Specializing in Northern Items, Chef Sudharsanan ensures every dish is a masterpiece.</p>
+                    </div>
+                    </div>
+            </div>
+
+            <p>Come and experience the warmth, the flavors, and the passion that define [Your Restaurant Name]. We look forward to serving you!</p>
+            <a href="menu page.html" class="cta-button">Explore Our Menu</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 [Your Restaurant Name]. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let food1s = document.getElementById('food1');
+        let food2s = document.getElementById('food2');
+        
+        if (food1s) { 
+            food1s.addEventListener('click', () => {
+                console.log("Food 1 clicked!"); 
+            });
+        }
+        
+        if (food2s) { 
+            food2s.addEventListener('click', () => {
+                console.log("Food 2 clicked!"); 
+            });
+        }
+    </script>
+</body>
+</html>

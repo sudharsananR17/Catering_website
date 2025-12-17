@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Catering Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #f8f8f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .top {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0px 40px;
+            background-color: rgba(0, 0, 0, 0.8); 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 38px;
+            color: #FF8C00; /* Vibrant orange */
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            padding: 8px 15px;
+            color: #FFA500; /* Bright orange for links */
+            font-size: 19px;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .login {
+            background-color: #E67E22; /* A warm, appealing orange */
+            border: none;
+            color: white;
+            padding: 10px 30px;
+            text-align: center;
+            font-size: 17px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: static; /* Ensure it's not absolutely positioned in main nav */
+            margin-left: 20px; /* Space from other nav items */
+        }
+
+        .login:hover {
+            background-color: #D35400;
+            transform: scale(1.05);
+        }
+
+        .search {
+            font-size: 28px;
+            color: white;
+        }
+
+        .search i {
+            padding: 5px 18px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .search i:hover {
+            color: #FFD700;
+        }
+
+        /* --- Main Content Styling --- */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        main > h2 { /* "Delicious Dishes" title */
+            font-size: 42px;
+            text-align: center;
+            color: #E67E22;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        main > p { /* "Explore our wide range..." tagline */
+            font-size: 20px;
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        /* --- Featured Products / Menu Sections --- */
+        .menu-category { /* Renamed from .featured-products for clarity */
+            padding: 30px 0; /* Adjusted padding */
+            border-top: 1px solid #eee; /* Separator between categories */
+            margin-top: 50px; /* Space between categories */
+        }
+
+        .menu-category:first-of-type {
+            border-top: none; /* No top border for the first category */
+            margin-top: 0;
+        }
+
+        .menu-category h2 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #E67E22;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .menu-category h2::after { /* Decorative underline for category titles */
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #FFA500;
+            border-radius: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+            gap: 30px; /* More space between items */
+            justify-content: center; /* Center items if they don't fill the row */
+            padding: 0 20px; /* Padding inside the grid */
+        }
+
+        .product {
+            background-color: #fdfdfd; /* Slightly off-white for product cards */
+            padding: 25px; /* More padding */
+            border: 1px solid #e0e0e0;
+            border-radius: 12px; /* More rounded corners */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Stronger shadow */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Push buttons to bottom */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-8px); /* Lift effect on hover */
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px; /* Taller images */
+            object-fit: cover;
+            border-radius: 8px; /* Rounded image corners */
+            margin-bottom: 20px;
+            border: 2px solid #eee; /* Light border around image */
+        }
+
+        .product h3 {
+            font-size: 24px; /* Larger product title */
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .product .description { /* Added class for description paragraphs */
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 15px;
+            flex-grow: 1; /* Allows description to take up available space */
+        }
+        
+        .product .price { /* Price styling */
+            font-size: 22px;
+            font-weight: bold;
+            color: #E67E22; /* Orange price */
+            margin-bottom: 20px;
+        }
+
+        .product .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Space between buttons */
+            margin-top: 15px; /* Space from price/description */
+        }
+
+        .product button {
+            background-color: #E67E22; /* Orange buttons */
+            color: #fff;
+            padding: 12px 25px; /* More padding */
+            border-radius: 25px; /* Fully rounded buttons */
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .product button:hover {
+            background-color: #D35400; /* Darker orange on hover */
+            transform: translateY(-3px); /* Lift effect */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #222;
+            color: #bbb;
+            padding: 25px;
+            text-align: center;
+            margin-top: 50px; /* Space above footer */
+            font-size: 14px;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 1024px) {
+            .nav {
+                gap: 15px;
+            }
+            .nav a {
+                font-size: 17px;
+            }
+            .login {
+                padding: 8px 20px;
+            }
+            main {
+                margin: 30px auto;
+                padding: 15px;
+            }
+            main > h2 {
+                font-size: 36px;
+            }
+            main > p {
+                font-size: 18px;
+            }
+            .menu-category h2 {
+                font-size: 28px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 25px;
+            }
+            .product h3 {
+                font-size: 22px;
+            }
+            .product img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top {
+                padding: 0px 20px;
+            }
+            .logo {
+                font-size: 30px;
+            }
+            .nav {
+                display: none; /* Hide nav links on smaller screens */
+            }
+            .search .fa-bars { /* Show bars icon for mobile menu */
+                display: block;
+            }
+            .search .fa-search { /* Keep search icon */
+                display: block;
+            }
+            .login {
+                position: static;
+                margin-left: 15px;
+            }
+            main {
+                padding: 10px;
+            }
+            main > h2 {
+                font-size: 30px;
+            }
+            main > p {
+                font-size: 16px;
+            }
+            .menu-category h2 {
+                font-size: 26px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 20px;
+            }
+            .product img {
+                height: 160px;
+            }
+            .product h3 {
+                font-size: 20px;
+            }
+            .product button {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+            .top {
+                justify-content: space-around;
+            }
+            .login {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            .search i {
+                padding: 5px 10px;
+                font-size: 22px;
+            }
+            main {
+                margin: 20px 10px;
+            }
+            main > h2 {
+                font-size: 26px;
+            }
+            main > p {
+                font-size: 14px;
+            }
+            .menu-category h2 {
+                font-size: 22px;
+            }
+            .product-grid {
+                grid-template-columns: 1fr; /* Single column on very small screens */
+                padding: 0 10px;
+            }
+            .product {
+                padding: 15px;
+            }
+            .product img {
+                height: 180px; /* Make images a bit larger when in single column */
+            }
+            .product h3 {
+                font-size: 20px;
+            }
+            .product .price {
+                font-size: 20px;
+            }
+            .product .button-group {
+                flex-direction: column; /* Stack buttons vertically */
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top">
+        <div class="logo">ℂ𝔸𝕋𝔼ℝ𝕀ℕ𝔾</div>
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="menu page.html">Menu</a>
+            <a href="about us.html">About</a>
+            <a href="location.html">Location</a> <a href="contact.html">Contact</a> <a href="login.html"><button class="login">Login</button></a>
+        </div>
+        <div class="search">
+            <i class="fa-solid fa-search"></i>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </div>
+
+    <main>
+        <h2>Our Delicious Menu</h2>
+        <p>Explore our wide range of catering options, crafted to perfection for your special events.</p>
+
+        <section class="menu-category">
+            <h2>Breakfast Delights</h2>
+            <div class="product-grid">
+                <div class="product">
+                    <img src="dosai.jpg" alt="South Indian Dosa">
+                    <h3>South Indian Breakfast</h3>
+                    <p class="description">A classic assortment of crispy dosas, fluffy idlis, and savory vadas, served with a variety of chutneys and sambar.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART.html"><button>VEG</button></a>
+                        <a href="customize_shop.html"><button>NON-VEG</button></a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="North.jpg" alt="North Indian Poori">
+                    <h3>North Indian Breakfast</h3>
+                    <p class="description">Light and puffy rotti served with spicy potato bhaji, chole, and a side of fresh curd.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART.html"><button>VEG</button></a>
+                        <a href="customize_shop.html"><button>NON-VEG</button></a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="american_breakfast.jpg" alt="American Breakfast"> <h3>Continental Breakfast</h3>
+                    <p class="description">Fluffy pancakes, scrambled eggs, crispy bacon (optional), sausages, hash browns, and assorted pastries.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART_3.html"><button>VEG</button></a>
+                        <a href="customize_shop.html"><button>NON-VEG</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-category">
+            <h2>Lunch & Dinner Specials</h2>
+            <div class="product-grid">
+                <div class="product">
+                    <img src="biryani.jpg" alt="Chicken Biryani"> <h3>Royal Biryani Extravaganza</h3>
+                    <p class="description">Aromatic basmati rice cooked with tender marinated chicken/mutton or fresh vegetables and exquisite spices.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART_4.html"><button>VEG</button></a>
+                        <a href="customize_shop.html"><button>NON-VEG</button></a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="curry_platter.jpg" alt="Curry Platter"> <h3>Indian Curry Platter</h3>
+                    <p class="description">A selection of rich and flavorful Indian curries (Paneer Butter Masala, Dal Makhani, Chicken Tikka Masala) served with naan and rice.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART_5.html"><button>VEG</button></a>
+                        <a href="customize_shop.html"><button>NON-VEG</button></a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="continental_dinner.jpg" alt="Continental Dinner"> <h3>Continental Main Course</h3>
+                    <p class="description">Grilled fish with lemon butter sauce, pasta primavera, or roasted chicken with herbs and seasonal vegetables.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART.html"><button>VEG</button></a>
+                        <a href="customize_shop.html"><button>NON-VEG</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-category">
+            <h2>Sweet Endings</h2>
+            <div class="product-grid">
+                <div class="product">
+                    <img src="gulab_jamun.jpg" alt="Gulab Jamun"> <h3>Traditional Indian Sweets</h3>
+                    <p class="description">Indulge in classic Gulab Jamun, rich Gajar Halwa, or delightful Jalebis, perfect for any celebration.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART.html"><button>Order Now</button></a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="pastries.jpg" alt="Assorted Pastries"> <h3>Assorted Pastries & Cakes</h3>
+                    <p class="description">A delightful selection of freshly baked pastries, brownies, and mini cakes, customized for your event.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART.html"><button>Order Now</button></a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="fruit_platter.jpg" alt="Fresh Fruit Platter"> <h3>Fresh Fruit Platters</h3>
+                    <p class="description">A vibrant and refreshing assortment of seasonal fresh fruits, beautifully arranged for a healthy option.</p>
+                    <div class="button-group">
+                        <a href="ADD TO CART.html"><button>Order Now</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Catering Service. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</body>
+</html>
